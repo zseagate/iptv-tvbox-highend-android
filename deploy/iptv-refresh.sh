@@ -7,7 +7,8 @@
 #   -> remove_loop.py   (剔除录播/循环频道)
 #   -> iptv-push-box.sh (推送盒子 + 强制 TiviMate 重载)
 #
-# 盒子离线时自动跳过(best-effort)。
+# 产物输出到 playlists/（merged.m3u 提交仓库，GitHub Actions 定时刷新用）；
+# 本地跑时默认推送盒子（CI=true 或 SKIP_PUSH=1 时跳过推送）。
 # Env: REPO, BOX, ADB, IPTV_OUT, IPTV_CACHE, SKIP_LOOP(默认1=启用录播/循环剔除)
 set -euo pipefail
 
@@ -16,8 +17,9 @@ REPO="${REPO:-$(dirname "$here")}"
 ADB="${ADB:-$(command -v adb || echo /home/mac/tools/platform-tools/adb)}"
 BOX="${BOX:-192.168.10.165:60001}"
 PL="$REPO/playlist"
-export IPTV_OUT="${IPTV_OUT:-$PL}"
-export IPTV_CACHE="${IPTV_CACHE:-$PL/probe-cache.json}"
+# 产物目录（committed）：m3u 提交仓库，缓存/报告不提交
+export IPTV_OUT="${IPTV_OUT:-$REPO/playlists}"
+export IPTV_CACHE="${IPTV_CACHE:-$REPO/playlists/.probe-cache.json}"
 export IPTV_UA="${IPTV_UA:-ExoPlayerLib/2.19.1}"
 export IPTV_REFERER="${IPTV_REFERER:-auto}"
 export PYTHONUNBUFFERED=1
@@ -43,7 +45,14 @@ if [[ "${SKIP_LOOP:-1}" == "1" ]]; then
   fi
 fi
 
+mkdir -p "$IPTV_OUT"
+
 echo "[refresh] push to $BOX ..."
-BOX="$BOX" ADB="$ADB" SRC="$PL/merged.m3u" "$here/iptv-push-box.sh" || echo "[refresh] push skipped" >&2
+# CI（GitHub Actions）或 SKIP_PUSH=1 时只生成不推送（线上无盒子）
+if [[ "${CI:-}" == "true" || "${SKIP_PUSH:-}" == "1" ]]; then
+  echo "[refresh] push skipped (CI/SKIP_PUSH)"
+else
+  BOX="$BOX" ADB="$ADB" SRC="$IPTV_OUT/merged.m3u" "$here/iptv-push-box.sh" || echo "[refresh] push skipped" >&2
+fi
 
 echo "[refresh] done $(date '+%F %T')"

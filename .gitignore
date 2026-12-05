@@ -11,3 +11,13 @@ playlist/probe-cache.json
 update.log
 *.tmp
 __pycache__/
+
+# playlists/ = GitHub Actions 定时刷新产物（merged.m3u 提交仓库）
+!playlists/merged.m3u
+playlists/.probe-cache.json
+playlists/*.tsv
+playlists/report.txt
+playlists/verify-report.txt
+playlists/*.log
+playlists/merged.clean.m3u
+playlists/best_sorted.m3u
