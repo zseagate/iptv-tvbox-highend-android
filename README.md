@@ -36,7 +36,7 @@ deploy/
 systemd/      iptv-live-refresh.{service,timer}  每4h 自动刷新(本地)
 .github/workflows/iptv-live-refresh.yml  GitHub Actions 每日 03:00 UTC 定时刷新
              (线上提取+探活+去重+过滤, 产物 playlists/merged.m3u 提交仓库;
-              raw 直链: https://raw.githubusercontent.com/zseagate/iptv-tvbox-highend-android/main/playlists/merged.m3u)
+              raw 直链: https://raw.githubusercontent.com/zseagate/iptv-tvbox-highend-android/master/playlists/merged.m3u)
 configs/      macms_sources.md(源选型) + sources.env(盒 IP/ADB)
 install.sh    一键安装
 ```
