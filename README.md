@@ -82,6 +82,19 @@ TiviMate 会把列表缓存在 `TvPlayer.db`，**仅推送文件不会重载**�
 `force-stop` 后给 playlist URL 加 `?ts=<时间戳>` 缓存破坏参数，使 TiviMate 下次启动即重新拉取
 `http://127.0.0.1:8099/iptv.m3u`。
 
+## App 自动更新检查（GitHub Actions）
+
+`.github/workflows/app-update.yml` 每天 09:00（北京时间）检查 `configs/app-updates.json` 里登记的 App 上游 Release（与 `iptv-tivimate` 仓库同款机制）：
+
+- 有新版本且 SHA256 校验通过 → 自动下载，更新 `apk/`、`manifest.tsv`、`checksums.sha256` 并提交回本仓库；
+- 失败（如上游挂了/校验不通过）→ 开 Issue 提醒；
+- 也可手动触发：Actions → App Update Check → Run workflow。
+
+新增 App：在 `configs/app-updates.json` 的 `apps` 里加一项（package / upstream / info_asset / file_pattern）即可，
+要求上游 Release 里有带 `versionCode` / `apkSha256` 的 JSON（本仓库按 `apk-info.json` 约定）。
+
+> 盒子更新：仓库更新后，从 `apk/` 取新 APK，用 `adb install -r` 覆盖安装（签名不变可覆盖）。
+
 ## 安全与合规
 
 仅整理开源壳 + 配置脚本，不内置、不转载、不提供任何片源/接口清单。请仅播放你自有或已授权内容。

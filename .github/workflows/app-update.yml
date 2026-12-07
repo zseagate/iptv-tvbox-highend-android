@@ -1,0 +1,51 @@
+name: App Update Check
+
+# 每天 09:00 (Asia/Shanghai) 检查 configs/app-updates.json 里的 App 是否有新版本;
+# 有新版本且校验通过时, 自动下载并更新 apk/ + manifest.tsv + checksums.sha256 并提交回本仓库。
+# 盒子是局域网设备, 不在这里推送; 更新后从仓库取 APK 手动装(见 README)。
+
+on:
+  schedule:
+    - cron: '0 1 * * *'   # 01:00 UTC = 09:00 北京时间
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check upstream releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          python3 scripts/check-app-updates.py
+
+      - name: Commit updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apk manifest.tsv checksums.sha256
+          if git diff --cached --quiet; then
+            echo "no updates"
+          else
+            names=$(python3 -c "import json;print(' '.join(json.load(open('/tmp/updated.json'))['updated']))")
+            git commit -m "app: update ${names:-apps}"
+            git push
+          fi
+
+      - name: Open issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -s -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/issues" \
+            -d '{"title":"App update check failed","body":"App Update Check 工作流失败, 请查看运行日志: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"}'

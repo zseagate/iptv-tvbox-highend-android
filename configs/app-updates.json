@@ -1,0 +1,13 @@
+{
+  "_comment": "App 自动更新检查配置。upstream=GitHub 上游仓库; info_asset=release 里带 versionCode/versionName/sha256 的 JSON; file_pattern=APK 在本仓库里的命名({version}=versionName)。新增 App: 加一项即可。",
+  "apps": [
+    {
+      "name": "TVBox4.1+",
+      "package": "com.tvbox.android44",
+      "upstream": "ZxxXinI/tvbox-android4",
+      "info_asset": "apk-info.json",
+      "apk_asset": "app-release.apk",
+      "file_pattern": "TVBox4.1+_v{version}.apk"
+    }
+  ]
+}

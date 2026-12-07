@@ -1,3 +1,4 @@
 package	name	version	versionCode	minSdk	targetSdk	size	sha256	path
 ar.tvplayer.tv	TiviMate	2.1.5	2151	21	29	10128650	869cee016f4ba4ee418db6ade5ecac1e1e6aade744417a8261f6d9ffa24fba8f	apk/ar.tvplayer.tv.apk
-com.tvbox.android44	TVBox4.1+	0.0.7	8	16	28	3002455	63b124d8db2692fe07c0c417a7719cd838631a5bf3014c14226db2e272aafeec	apk/TVBox4.1+_v0.0.7.apk
+com.github.tvbox.osc.jun	TVBox(Q版/jun)	20261111-1518	20261111	?	?	19814778	505f7f7dfb3530c07e6983a702c08e2172c0ecf4a68a0ff9ef24e7071118ee8f	apk/TVBox_q215613905_20261111-1518-java32.apk
+com.tvbox.android44	TVBox4.1+	0.0.9	10	16	28	3086050	216459496ee67537c0789f9421c3d9c365abac4ce9b65d4a5a9b18ae6bcd865e	apk/TVBox4.1+_v0.0.9.apk
