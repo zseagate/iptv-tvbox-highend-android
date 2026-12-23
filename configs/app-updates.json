@@ -8,6 +8,14 @@
       "info_asset": "apk-info.json",
       "apk_asset": "app-release.apk",
       "file_pattern": "TVBox4.1+_v{version}.apk"
+    },
+    {
+      "name": "FongMi影视",
+      "package": "com.fongmi.android.tv",
+      "upstream": "FongMi/Release",
+      "mode": "release_asset",
+      "apk_asset": "leanback-arm64_v8a.apk",
+      "file_pattern": "FongMi_{version}_leanback_arm64.apk"
     }
   ]
 }
