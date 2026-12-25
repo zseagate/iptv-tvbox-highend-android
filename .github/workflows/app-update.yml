@@ -5,8 +5,6 @@ name: App Update Check
 # 盒子是局域网设备, 不在这里推送; 更新后从仓库取 APK 手动装(见 README)。
 
 on:
-  schedule:
-    - cron: '0 1 * * *'   # 01:00 UTC = 09:00 北京时间
   workflow_dispatch:
 
 jobs:
