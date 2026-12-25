@@ -1,6 +1,6 @@
 name: App Update Check
 
-# 手动触发时检查（每日 09:00 定时已停用，省额度） configs/app-updates.json 里的 App 是否有新版本;
+# 手动触发时检查 configs/app-updates.json 里的 App 是否有新版本（每日定时已停用，省额度）;
 # 有新版本且校验通过时, 自动下载并更新 apk/ + manifest.tsv + checksums.sha256 并提交回本仓库。
 # 盒子是局域网设备, 不在这里推送; 更新后从仓库取 APK 手动装(见 README)。
 
