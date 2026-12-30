@@ -68,10 +68,10 @@ bash deploy/iptv-refresh.sh
 2. **去重**：先按 URL 去重，再按**归一化频道名**去重（`norm_name`，如 CCTV-13/CCTV13 视为同一），
    高优先级源胜出。
 3. **去不可播放**：`filter_playlist.probe` 逐流探活（HLS 分段真实可播、非 HTML/YouTube、码率达标），
-   死链剔除；`box-dead.env` 死源黑名单(`IPTV_SKIP_HOSTS`)跳过；`verify_playlist` 剔除 ExoPlayer
-   解析失败条目。
-4. **录播/循环剔除**：`check_live`(媒体序号推进) -> `check_loop`(分片列表滚动) ->
-   `check_content`(内容哈希确认) -> `remove_loop`，剔除录播/循环频道。
+   死链剔除；跟随重定向后的最终地址命中广告跳转农场（`mkt.m3u8`、`jsbt/jsbk` 签名跳转等）直接判死；
+   `box-dead.env` 死源黑名单(`IPTV_SKIP_HOSTS`)跳过；`verify_playlist` 剔除 ExoPlayer 解析失败条目。
+4. **录播/循环剔除**：`check_live` 对所有 http(s) 地址（含 `iptv.php?id=...` 非 `.m3u8` 入口，先解析主播放列表）
+   做媒体序号/分片滚动检测 -> `check_loop`(30s 复核) -> `check_content`(分片内容 MD5 确认) -> `remove_loop`，剔除录播/循环频道。
 5. **分组/排列**（`merge_rules`）：央视/CGTN -> 央视频道；凤凰/TVB/東森/中天/三立/民视 -> 港澳台频道；
    电影 -> 电影频道；体育 -> 体育频道；新闻 -> 新闻频道；国际公共 -> 海外频道·地区；其余按关键字归中文分类。
    排序：CCTV-1..17 数字序最前，再按 `电影频道/少儿动漫/新闻频道/...` 分组顺序，组内按英文名字母序。
