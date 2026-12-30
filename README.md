@@ -63,13 +63,13 @@ bash deploy/iptv-refresh.sh
 `iptv-refresh.sh` 依次执行（与 iptv-tivimate 一致的规则）：
 
 1. **提取**（`merge_playlists.py`）：基线(上次 merged.m3u，防上游抽风丢好源) 最高优先，
-   再按 `jsDelivr Collect-IPTV(best_sorted) > iptv-org(news/cn/hk/tw/zh/movies/sports/ent) > fnos(BBC/CNN)` 合并。
+   再按 `jsDelivr Collect-IPTV(best_sorted) > iptv-org(news/cn/hk/tw/zh/movies/sports/ent) > fnos(BBC/CNN) > TVBox4.1+ 内置直播源(tvbox-builtin)` 合并；TVBox 补源为 `#genre#` txt 格式，自动剥离行尾 `$LR•...` 线路标签，仅用于补齐缺失的 CCTV/卫视/少儿等频道。
    jsDelivr best_sorted 含「名侦探柯南」等动漫频道（hypnotix 无此源）。
 2. **去重**：先按 URL 去重，再按**归一化频道名**去重（`norm_name`，如 CCTV-13/CCTV13 视为同一），
    高优先级源胜出。
 3. **去不可播放**：`filter_playlist.probe` 逐流探活（HLS 分段真实可播、非 HTML/YouTube、码率达标），
    死链剔除；跟随重定向后的最终地址命中广告跳转农场（`mkt.m3u8`、`jsbt/jsbk` 签名跳转等）直接判死；DRM 加密流（`ARCVIDEO-PROTECTED`）判死；
-   `box-dead.env` 死源黑名单(`IPTV_SKIP_HOSTS`)跳过；`verify_playlist` 剔除 ExoPlayer 解析失败条目。
+   `box-dead.env` 死源黑名单(`IPTV_SKIP_HOSTS`)跳过；`verify_playlist` 剔除 ExoPlayer 解析失败条目。 高并发探活失败的 URL 自动以 ≤8 并发复测一次，避免瞬时 SSL/超时误杀。
 4. **录播/循环剔除**：`check_live` 对所有 http(s) 地址（含 `iptv.php?id=...` 非 `.m3u8` 入口，先解析主播放列表）
    做媒体序号/分片滚动检测 -> `check_loop`(30s 复核) -> `check_content`(分片内容 MD5 确认) -> `remove_loop`，剔除录播/循环频道（`remove_loop.py` 内置「春晚」白名单/`IPTV_KEEP_NAMES`，春晚系列保留）。
 5. **分组/排列**（`merge_rules`）：央视/CGTN -> 央视频道；凤凰/TVB/東森/中天/三立/民视 -> 港澳台频道；
