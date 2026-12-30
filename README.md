@@ -68,7 +68,7 @@ bash deploy/iptv-refresh.sh
 2. **去重**：先按 URL 去重，再按**归一化频道名**去重（`norm_name`，如 CCTV-13/CCTV13 视为同一），
    高优先级源胜出。
 3. **去不可播放**：`filter_playlist.probe` 逐流探活（HLS 分段真实可播、非 HTML/YouTube、码率达标），
-   死链剔除；跟随重定向后的最终地址命中广告跳转农场（`mkt.m3u8`、`jsbt/jsbk` 签名跳转等）直接判死；
+   死链剔除；跟随重定向后的最终地址命中广告跳转农场（`mkt.m3u8`、`jsbt/jsbk` 签名跳转等）直接判死；DRM 加密流（`ARCVIDEO-PROTECTED`）判死；
    `box-dead.env` 死源黑名单(`IPTV_SKIP_HOSTS`)跳过；`verify_playlist` 剔除 ExoPlayer 解析失败条目。
 4. **录播/循环剔除**：`check_live` 对所有 http(s) 地址（含 `iptv.php?id=...` 非 `.m3u8` 入口，先解析主播放列表）
    做媒体序号/分片滚动检测 -> `check_loop`(30s 复核) -> `check_content`(分片内容 MD5 确认) -> `remove_loop`，剔除录播/循环频道（`remove_loop.py` 内置「春晚」白名单/`IPTV_KEEP_NAMES`，春晚系列保留）。
