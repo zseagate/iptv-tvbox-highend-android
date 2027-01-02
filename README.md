@@ -64,7 +64,7 @@ bash deploy/iptv-refresh.sh
 
 1. **提取**（`merge_playlists.py`）：基线(上次 merged.m3u，防上游抽风丢好源) 最高优先，
    再按 `jsDelivr Collect-IPTV(best_sorted) > iptv-org(news/cn/hk/tw/zh/movies/sports/ent) > fnos(BBC/CNN) > TVBox4.1+ 内置直播源(tvbox-builtin)` 合并；TVBox 补源为 `#genre#` txt 格式，自动剥离行尾 `$LR•...` 线路标签，仅用于补齐缺失的 CCTV/卫视/少儿等频道。
-   上游 jsDelivr best_sorted 的 metshop 流媒体测试源（「名侦探柯南」等动漫/剧集轮播）由 `TEST_SOURCE_NAMES` 精确剔除，电影频道保留；CCTV 台标统一为 `CCTV-1综合` 格式。
+   流媒体测试源「名侦探柯南」由 `TEST_SOURCE_NAMES` 精确剔除，其余频道（含电影）保留；CCTV 台标统一为 `CCTV-1综合` 格式。
 2. **去重**：先按 URL 去重，再按**归一化频道名**去重（`norm_name`，如 CCTV-13/CCTV13 视为同一），
    高优先级源胜出。
 3. **去不可播放**：`filter_playlist.probe` 逐流探活（HLS 分段真实可播、非 HTML/YouTube、码率达标），
